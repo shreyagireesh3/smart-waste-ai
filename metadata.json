@@ -1,0 +1,8 @@
+{
+  "name": "Smart Waste Segregation AI Agent",
+  "description": "A multimodal AI-powered application that assists users in identifying and managing waste through text and image analysis, providing disposal guidance and environmental impact awareness.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
