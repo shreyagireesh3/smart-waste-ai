@@ -16,7 +16,7 @@ export async function analyzeWaste(
   input: string,
   image?: string // base64 string
 ): Promise<WasteAnalysis> {
-  const model = "gemini-3-flash-preview";
+  const model = "gemini-3-flash";
   
   const contents: any[] = [];
   if (image) {
@@ -30,8 +30,13 @@ export async function analyzeWaste(
   contents.push({ text: input || "Analyze this waste." });
 
   const response = await genAI.models.generateContent({
-    model,
-    contents: { parts: contents },
+    model:"gemini-3-flash",
+    contents:[ 
+      { 
+        role:"user",
+      parts: contents,
+     },
+    ],
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
       responseMimeType: "application/json",
