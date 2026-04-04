@@ -18,23 +18,26 @@ export async function analyzeWaste(
 ): Promise<WasteAnalysis> {
   const model = "gemini-3-flash";
   
-  const contents: any[] = [];
-  if (image) {
-    contents.push({
-      inlineData: {
-        mimeType: "image/jpeg",
-        data: image.split(',')[1] || image,
-      },
-    });
-  }
-  contents.push({ text: input || "Analyze this waste." });
+  const parts: any[] = [
+  {
+    text: input || "Analyze this waste.",
+  },
+];
 
+if (image) {
+  parts.push({
+    inlineData: {
+      mimeType: "image/jpeg",
+      data: image.includes(",") ? image.split(",")[1] : image,
+    },
+  });
+}
   const response = await genAI.models.generateContent({
     model:"gemini-3-flash",
     contents:[ 
       { 
         role:"user",
-      parts: contents,
+      parts: parts,
      },
     ],
     config: {
